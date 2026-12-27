@@ -1,14 +1,52 @@
 <app-hero />
 
+<section id="monitoramento" class="secao" aria-labelledby="titulo-monitoramento">
+  <div class="container dividido">
+    <div>
+      <h2 id="titulo-monitoramento">O que é o monitoramento solar?</h2>
+      <p class="apoio">
+        O monitoramento de sistema de energia fotovoltaica mostra no celular quanto suas placas
+        estão gerando. O inversor registra esses dados e os envia pela internet para um aplicativo.
+      </p>
+      <p class="apoio">
+        Nós fazemos essa conexão, configuramos o aplicativo e ensinamos você a ler as informações.
+      </p>
+      <a class="link-toque" routerLink="/monitoramento-solar-cuiaba"
+        >Ver como funciona a configuração</a
+      >
+    </div>
+    <div class="aplicativo">
+      <div>
+        <h3 class="subtitulo">No aplicativo, você acompanha:</h3>
+        <ul class="dados">
+          @for (item of monitoramento; track item.titulo) {
+            <li>
+              <strong>{{ item.titulo }}</strong>
+              <span>{{ item.texto }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+      <app-celular />
+    </div>
+  </div>
+</section>
+
 <section id="servicos" class="secao secao-gelo" aria-labelledby="titulo-servicos">
   <div class="container">
     <h2 id="titulo-servicos">Serviços</h2>
     <p class="apoio">Para quem já tem energia solar e precisa de suporte depois da instalação.</p>
-    <ul class="cards">
-      @for (servico of servicos; track servico.slug) {
-        <li><app-card-servico [servico]="servico" /></li>
-      }
-    </ul>
+    <div class="vitrine">
+      <ul class="cards">
+        @for (servico of servicos; track servico.slug) {
+          <li><app-card-servico [servico]="servico" /></li>
+        }
+      </ul>
+      <a class="mais-servicos" routerLink="/servicos">
+        <app-icone class="seta" nome="arrow-right" />
+        <span>Ver mais<span class="so-leitor"> serviços</span></span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -71,8 +109,8 @@
       <h2>Área de atendimento</h2>
       <p class="local"><app-icone nome="map-pin" /> {{ cidades }}</p>
       <p>
-        As visitas técnicas são feitas nessas cidades. Está em outra localidade? Consulte a
-        possibilidade de atendimento pelo WhatsApp.
+        As visitas técnicas são feitas nessas cidades. Também atendemos por ligação, quando o caso
+        permite. Está em outra localidade? Consulte pelo WhatsApp.
       </p>
     </div>
   </div>
