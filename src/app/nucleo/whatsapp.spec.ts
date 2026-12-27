@@ -1,4 +1,4 @@
-import { SITE } from '../config/site.config';
+import { SITE, telefoneFormatado } from '../config/site.config';
 import { PAGINAS_SERVICO } from '../dados/servicos';
 import { campoOpcional, camposDaMensagem, criarLinkWhatsapp, preencherMensagem } from './whatsapp';
 
@@ -16,6 +16,11 @@ describe('mensagens de WhatsApp', () => {
     for (const whatsapp of ['PREENCHER_WHATSAPP', '', '+55 65 0000-0000', '123']) {
       expect(criarLinkWhatsapp('Olá', { ...SITE, whatsapp })).toBeNull();
     }
+  });
+
+  it('escreve o número no formato brasileiro', () => {
+    expect(telefoneFormatado(comNumero)).toBe('(00) 00000-0000');
+    expect(telefoneFormatado({ ...SITE, whatsapp: '556530001234' })).toBe('(65) 3000-1234');
   });
 
   it('troca os campos informados e mantém os vazios entre colchetes', () => {

@@ -11,6 +11,7 @@ export interface Cidade {
 
 export interface RedeSocial {
   nome: string;
+  icone: 'instagram' | 'youtube' | 'facebook';
   url: string;
 }
 
@@ -68,7 +69,7 @@ export const SITE: ConfiguracaoSite = {
   nome: 'Monitora Solar',
   assinatura: 'Monitoramento e visitas técnicas',
   descricao:
-    'Suporte independente a sistemas de energia solar já instalados: monitoramento, reconexão de inversores, visitas técnicas e apoio em garantia.',
+    'Suporte independente a sistemas de energia solar fotovoltaica já instalados: monitoramento, reconexão de inversores, visitas técnicas e apoio em garantia.',
 
   /** PREENCHER: domínio final, com https:// e sem barra no fim. Ex.: "https://www.meudominio.com.br" */
   dominio: 'PREENCHER_DOMINIO',
@@ -83,7 +84,7 @@ export const SITE: ConfiguracaoSite = {
   uf: 'MT',
   cidades: [{ nome: 'Cuiabá' }, { nome: 'Várzea Grande' }],
 
-  /** Opcional. Ex.: { nome: 'Instagram', url: 'https://www.instagram.com/...' } */
+  /** Opcional. Ex.: { nome: 'Instagram', icone: 'instagram', url: 'https://www.instagram.com/...' } */
   redesSociais: [],
 
   /** Habilite uma marca somente depois de confirmar o atendimento e revisar os serviços. */
@@ -106,7 +107,7 @@ export const SITE: ConfiguracaoSite = {
       nome: 'Growatt',
       slug: 'growatt',
       habilitada: true,
-      paginaPropria: true,
+      paginaPropria: false,
       servicos: SERVICOS_PADRAO,
     },
     {
@@ -155,15 +156,15 @@ export const SITE: ConfiguracaoSite = {
 
   recursos: {
     /** true somente se o acompanhamento mensal/recorrente já for um serviço contratável. */
-    acompanhamentoRecorrente: false,
+    acompanhamentoRecorrente: true,
   },
 
   /**
    * Fotos: salve em public/imagens e informe caminho, descrição e dimensões reais.
-   * Com null, a página inicial usa uma ilustração e as páginas internas ficam sem foto.
+   * Com null, o topo da página inicial fica em azul-marinho e as páginas internas ficam sem foto.
    */
   imagens: {
-    /** Foto do topo da página inicial, recortada em 4:3 no desktop e 16:9 no celular. Ideal: 1600 x 900. */
+    /** Foto de fundo do topo da página inicial, com o assunto à direita. Ideal: 1920 x 1080. */
     destaque: {
       src: '/imagens/destaque.jpg',
       alt: 'Painéis solares no telhado de telhas de barro de uma casa, em dia de sol',
@@ -179,6 +180,12 @@ export const SITE: ConfiguracaoSite = {
 
 export function whatsappConfigurado(site: ConfiguracaoSite = SITE): boolean {
   return /^[1-9]\d{9,14}$/.test(site.whatsapp);
+}
+
+/** "5565912345678" => "(65) 91234-5678". Números de fora do Brasil saem como +dígitos. */
+export function telefoneFormatado(site: ConfiguracaoSite = SITE): string {
+  const partes = /^55(\d{2})(\d{4,5})(\d{4})$/.exec(site.whatsapp);
+  return partes ? `(${partes[1]}) ${partes[2]}-${partes[3]}` : `+${site.whatsapp}`;
 }
 
 export function dominioConfigurado(site: ConfiguracaoSite = SITE): boolean {
