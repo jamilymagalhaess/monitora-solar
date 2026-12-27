@@ -54,7 +54,7 @@ import { BotaoWhatsapp } from './botao-whatsapp';
         padding: 0;
         background: none;
         border: 0;
-        border-radius: var(--raio);
+        border-radius: 50%;
         box-shadow: var(--sombra-flutuante);
       }
     }
