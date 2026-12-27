@@ -1,0 +1,378 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --marinho: #10243b;
+  --amarelo: #f5b82e;
+  --branco: #ffffff;
+  --gelo: #f4f6f9;
+  --borda: #d5dde6;
+  --texto: #1a2b3f;
+  --texto-suave: #4a5b70;
+  --verde: #0b7a3e;
+  --verde-escuro: #086232;
+  --verde-pressionado: #064d27;
+  --foco: #1f6fd6;
+  --marinho-claro: #1b3654;
+  --marinho-hover: #24456a;
+  --marinho-borda: #365678;
+  --texto-claro: #dbe3ec;
+  --borda-forte: #75859a;
+  --realce: #e9eef4;
+  --pressionado: #dbe3ec;
+
+  --raio: 10px;
+  --raio-menor: 6px;
+  --sombra-card: 0 8px 20px rgb(16 36 59 / 0.12);
+  --sombra-flutuante: 0 10px 28px rgb(16 36 59 / 0.22);
+
+  --duracao: 200ms;
+  --curva: cubic-bezier(0.2, 0, 0.2, 1);
+
+  --espaco-sm: 1.25rem;
+  --espaco-md: 2rem;
+  --espaco-lg: 2.75rem;
+  --espaco-secao: 3.5rem;
+
+  --largura: 77rem;
+  --altura-cabecalho: 4.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--altura-cabecalho) + 0.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--branco);
+  color: var(--texto);
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: inherit;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--marinho);
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* Sobre fundo marinho, o azul do foco não teria contraste. */
+app-hero,
+app-rodape {
+  --foco: var(--amarelo);
+}
+
+main:focus {
+  outline: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.secao {
+  padding-block: var(--espaco-secao);
+}
+
+.secao-gelo {
+  background: var(--gelo);
+}
+
+.apoio {
+  max-width: 55ch;
+  color: var(--texto-suave);
+}
+
+.topo {
+  padding-block: 1.75rem 3rem;
+  background: var(--gelo);
+  border-bottom: 1px solid var(--borda);
+
+  h1 {
+    max-width: 22ch;
+    margin: 0 0 1rem;
+  }
+
+  p {
+    max-width: 65ch;
+    font-size: 1.1rem;
+  }
+
+  app-botao-whatsapp {
+    margin-top: 0.75rem;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--espaco-sm);
+  margin: var(--espaco-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dividido {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.nota {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--raio);
+  background: #fdf1d3;
+  color: var(--marinho);
+
+  app-icone {
+    margin-top: 0.15rem;
+  }
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duracao) var(--curva),
+    box-shadow var(--duracao) var(--curva),
+    transform var(--duracao) var(--curva);
+
+  &:active {
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.35);
+    transform: translateY(1px);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:active) {
+      box-shadow: var(--sombra-card);
+    }
+  }
+}
+
+.botao-whatsapp {
+  background: var(--verde);
+  color: var(--branco);
+
+  &:active {
+    background: var(--verde-pressionado);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:active) {
+      background: var(--verde-escuro);
+    }
+  }
+}
+
+.botao-marinho {
+  background: var(--marinho);
+  color: var(--branco);
+
+  &:active {
+    background: #0b1a2c;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:active) {
+      background: var(--marinho-hover);
+    }
+  }
+}
+
+.botao-contorno {
+  border-color: rgb(255 255 255 / 0.6);
+  color: var(--branco);
+
+  &:active {
+    background: var(--marinho-borda);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:active) {
+      border-color: var(--branco);
+      background: var(--marinho-claro);
+    }
+  }
+}
+
+/* A seta avança com o mouse ou com o foco do teclado no link. */
+.seta {
+  transition: transform var(--duracao) var(--curva);
+}
+
+:is(a, app-card-servico):focus-visible .seta,
+app-card-servico:has(:focus-visible) .seta {
+  transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  :is(a, app-card-servico):hover .seta {
+    transform: translateX(3px);
+  }
+}
+
+.link-toque {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 50;
+  padding: 0.75rem 1rem;
+  border-radius: var(--raio-menor);
+  background: var(--amarelo);
+  color: var(--marinho);
+  font-weight: 700;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --espaco-md: 2.5rem;
+    --espaco-lg: 4rem;
+    --espaco-secao: 6rem;
+  }
+
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .dividido {
+    grid-template-columns: 1fr 1.7fr;
+    gap: 4rem;
+  }
+}
+
+/* Botão flutuante: em telas largas mostra só o ícone, mantendo o nome acessível. */
+@media (min-width: 1360px) {
+  app-whatsapp-flutuante {
+    .botao {
+      min-width: 3.5rem;
+      min-height: 3.5rem;
+      padding: 0;
+      font-size: 1.5rem;
+    }
+
+    .rotulo {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Sem deslocamentos: cor, borda e sombra continuam indicando o estado. */
+  .botao,
+  .seta,
+  .atalho,
+  app-card-servico,
+  app-whatsapp-flutuante {
+    transform: none !important;
+  }
+}
