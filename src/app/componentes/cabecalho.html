@@ -1,0 +1,84 @@
+<header>
+  <div class="container barra">
+    <a class="marca" routerLink="/" (click)="fechar()">
+      <app-logo /><span class="so-leitor">, página inicial</span>
+    </a>
+
+    <button
+      #botaoMenu
+      class="alternar"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAberto()"
+      (click)="menuAberto.set(!menuAberto())"
+    >
+      <app-icone [nome]="menuAberto() ? 'x' : 'menu'" />
+      <span class="so-leitor">{{ menuAberto() ? 'Fechar menu' : 'Abrir menu' }}</span>
+    </button>
+
+    <nav id="menu-principal" aria-label="Principal" [class.aberto]="menuAberto()">
+      <ul class="itens">
+        <li>
+          <a
+            routerLink="/"
+            [class.ativo]="secao() === 'inicio'"
+            [attr.aria-current]="secao() === 'inicio' ? 'page' : null"
+            (click)="fechar()"
+            >Início</a
+          >
+        </li>
+        <li class="com-submenu">
+          <button
+            #botaoServicos
+            type="button"
+            [class.ativo]="secao() === 'servicos'"
+            [attr.aria-current]="secao() === 'servicos' ? 'true' : null"
+            aria-controls="submenu-servicos"
+            [attr.aria-expanded]="servicosAberto()"
+            (click)="servicosAberto.set(!servicosAberto())"
+          >
+            Serviços
+            <app-icone nome="chevron-down" />
+          </button>
+          <ul id="submenu-servicos" class="submenu" [hidden]="!servicosAberto()">
+            @for (servico of servicos; track servico.slug) {
+              <li>
+                <a
+                  [routerLink]="['/', servico.slug]"
+                  routerLinkActive="ativo"
+                  ariaCurrentWhenActive="page"
+                  (click)="fechar()"
+                  >{{ servico.titulo }}</a
+                >
+              </li>
+            }
+          </ul>
+        </li>
+        <li>
+          <a
+            routerLink="/marcas"
+            routerLinkActive="ativo"
+            ariaCurrentWhenActive="page"
+            (click)="fechar()"
+            >Marcas</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/"
+            fragment="duvidas"
+            [class.ativo]="secao() === 'duvidas'"
+            [attr.aria-current]="secao() === 'duvidas' ? 'location' : null"
+            (click)="fechar()"
+            >Dúvidas</a
+          >
+        </li>
+        <li class="agendar">
+          <a class="botao botao-marinho" routerLink="/visita-tecnica" (click)="fechar()"
+            >Agendar visita</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
