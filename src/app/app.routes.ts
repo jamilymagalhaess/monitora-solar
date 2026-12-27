@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { marcasComPagina } from './config/site.config';
-import { SEO_INICIO } from './dados/inicio';
+import { SEO_INICIO, SEO_SERVICOS } from './dados/inicio';
 import { SEO_MARCAS, paginaDaMarca } from './dados/marcas';
 import { PAGINAS_SERVICO } from './dados/servicos';
 import type { Seo } from './nucleo/tipos';
@@ -22,6 +22,11 @@ export const routes: Routes = [
     pathMatch: 'full',
     data: { seo: SEO_INICIO },
     loadComponent: () => import('./paginas/inicio').then((modulo) => modulo.Inicio),
+  },
+  {
+    path: 'servicos',
+    data: { seo: SEO_SERVICOS },
+    loadComponent: () => import('./paginas/servicos').then((modulo) => modulo.Servicos),
   },
   {
     path: 'marcas',
