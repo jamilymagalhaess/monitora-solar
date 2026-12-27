@@ -70,7 +70,7 @@ src/app/paginas/      início, serviço (modelo único), marcas e 404
 Publique o conteúdo de `dist/monitora-solar/browser`.
 
 - **Netlify** e **Vercel**: a configuração já está em `netlify.toml` e `vercel.json`. Se o repositório tiver outros projetos, defina `MonitoraSolar` como diretório raiz.
-- **Cloudflare Pages**: comando `npm run build:publicar`, saída `dist/monitora-solar/browser`, variável `NODE_VERSION=22.22.3`.
+- **Cloudflare Workers**: a configuração está em `wrangler.jsonc`. Comando de build `npm run build:publicar` (ou `npm run build`, enquanto o domínio não estiver definido) e comando de deploy `npx wrangler deploy`.
 - **Nginx**:
 
 ```nginx
