@@ -9,13 +9,13 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
     h1: `Monitoramento solar em ${CIDADES}`,
     introducao: [
       'Com o monitoramento funcionando, você abre o celular e vê quanto o sistema gerou hoje, no mês e no ano. Quando algo foge do normal, percebe antes da conta de luz chegar.',
-      'Fazemos essa configuração em sistemas já instalados, mesmo que outra empresa tenha feito a instalação.',
+      `Configuramos o monitoramento de sistema de energia fotovoltaica em ${CIDADES}, mesmo que outra empresa tenha feito a instalação.`,
     ],
     cta: 'Solicitar configuração',
     imagem: 'monitoramento',
     seo: {
       titulo: `Monitoramento solar em ${CIDADES} | Monitora Solar`,
-      descricao: `Configuração de inversor, conexão ao Wi-Fi e acesso ao aplicativo de monitoramento solar em ${CIDADES}. Peça seu orçamento pelo WhatsApp.`,
+      descricao: `Monitoramento de sistema de energia fotovoltaica em ${CIDADES}: conexão do inversor ao Wi-Fi e aplicativo configurado no seu celular.`,
       caminho: 'monitoramento-solar-cuiaba',
       trilha: 'Monitoramento solar',
       mensagem:
@@ -23,7 +23,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
     },
     blocos: [
       {
-        titulo: 'O que fazemos na configuração',
+        titulo: 'Monitoramento de sistema de energia fotovoltaica: o que fazemos',
         formato: 'lista',
         itens: [
           {
@@ -44,6 +44,28 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
             titulo: 'Orientação de uso',
             texto:
               'Mostramos onde ver a geração diária, como comparar períodos e onde aparecem os alertas.',
+          },
+        ],
+      },
+      {
+        titulo: 'O que você acompanha no aplicativo',
+        paragrafos: [
+          'As informações mudam conforme a marca e o modelo do inversor. Em geral, dá para ver:',
+        ],
+        formato: 'lista',
+        itens: [
+          {
+            titulo: 'Geração do momento e acumulada',
+            texto: 'Quanto o sistema está produzindo agora e o total do dia, do mês e do ano.',
+          },
+          {
+            titulo: 'Histórico em gráficos',
+            texto:
+              'Ajuda a comparar meses e a notar uma queda fora do comum. Dias nublados e época do ano também mudam a geração.',
+          },
+          {
+            titulo: 'Situação do inversor',
+            texto: 'Mostra se ele está conectado, offline ou com algum alerta registrado.',
           },
         ],
       },
@@ -94,6 +116,31 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
         pergunta: 'A conta fica no meu nome?',
         resposta:
           'Sim. A conta é criada com os seus dados, e a senha fica com você. Se o cadastro atual pertence ao instalador, a transferência pode depender dele ou do fabricante.',
+      },
+      {
+        pergunta: 'Energia solar e energia fotovoltaica são a mesma coisa?',
+        resposta:
+          'Energia fotovoltaica é a eletricidade gerada pelas placas a partir da luz do sol. Energia solar é um termo mais amplo, que inclui também o aquecimento de água. Nosso atendimento é para sistemas fotovoltaicos.',
+      },
+      {
+        pergunta: 'O monitoramento funciona sem internet?',
+        resposta:
+          'Para ver os dados pelo celular a distância, o inversor precisa estar conectado à internet. Sem ela, o aplicativo deixa de atualizar, mas isso não quer dizer que o sistema parou de gerar.',
+      },
+      {
+        pergunta: 'O monitoramento aumenta a geração de energia?',
+        resposta:
+          'Não por si só. Ele mostra quando a geração foge do normal, para você perceber antes e buscar uma avaliação.',
+      },
+      {
+        pergunta: 'Dá para ver a geração de cada placa?',
+        resposta:
+          'Depende do equipamento. Sistemas com microinversor costumam mostrar os dados por placa. Nos demais, o mais comum é ver a geração do sistema como um todo.',
+      },
+      {
+        pergunta: 'Preciso comprar algum equipamento?',
+        resposta:
+          'Muitos inversores já têm o módulo de comunicação. Se o seu não tiver ou se ele estiver com defeito, avisamos antes de qualquer custo.',
       },
       {
         pergunta: 'O inversor fica longe do roteador. Tem solução?',
@@ -172,7 +219,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
       {
         titulo: 'Atendimento remoto ou presencial',
         paragrafos: [
-          'Alguns modelos permitem atendimento remoto. Em outros, o técnico precisa estar ao lado do equipamento. Com a marca do inversor e o nome do aplicativo, avaliamos qual é o seu caso e informamos o orçamento antes de agendar.',
+          'O atendimento remoto é feito por ligação e resolve, quando possível, o aplicativo, o acesso à conta e a conexão. Em alguns modelos, o técnico precisa estar ao lado do equipamento. Com a marca do inversor e o nome do aplicativo, avaliamos qual é o seu caso e informamos o orçamento antes de agendar.',
         ],
       },
     ],
@@ -190,7 +237,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
       {
         pergunta: 'A reconexão pode ser feita a distância?',
         resposta:
-          'Às vezes. Depende da marca, do tipo de módulo de comunicação e do acesso à conta. Informamos isso na conversa inicial, antes de agendar.',
+          'Às vezes, por ligação. Depende da marca, do tipo de módulo de comunicação e do acesso à conta. Informamos isso na conversa inicial, antes de agendar.',
       },
     ],
     relacionados: ['monitoramento-solar-cuiaba', 'visita-tecnica', 'garantia-inversor-solar'],
@@ -199,7 +246,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
     slug: 'visita-tecnica',
     h1: 'Visita técnica para sistemas solares',
     introducao: [
-      `Quando não dá para resolver a distância, vamos até o local avaliar o monitoramento do seu sistema. Atendemos ${CIDADES}; outras localidades, sob consulta.`,
+      `Quando não dá para resolver a distância, vamos até o local avaliar o monitoramento do seu sistema fotovoltaico. Atendemos ${CIDADES}; outras localidades, sob consulta.`,
     ],
     cta: 'Solicitar visita técnica',
     imagem: 'visita',
@@ -219,6 +266,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
           { texto: 'O inversor aparece offline no aplicativo.' },
           { texto: 'O modelo só permite configuração ao lado do equipamento.' },
           { texto: 'O sinal de Wi-Fi não chega bem ao inversor.' },
+          { texto: 'A geração parece mais baixa que o normal.' },
           { texto: 'O aplicativo mostra um alerta que você não entende.' },
           { texto: 'Você prefere que alguém configure tudo e explique pessoalmente.' },
         ],
@@ -230,7 +278,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
           { texto: 'Conexão do inversor e qualidade do sinal de internet no local.' },
           { texto: 'Configuração do aplicativo e acesso à sua conta.' },
           { texto: 'Alertas e códigos de erro registrados pelo equipamento.' },
-          { texto: 'Dados de geração exibidos no inversor e no aplicativo.' },
+          { texto: 'Dados de geração e possíveis causas de uma produção baixa.' },
           { texto: 'Informações do equipamento necessárias para um chamado de garantia.' },
         ],
         aviso:
@@ -243,7 +291,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
           {
             titulo: 'Triagem',
             texto:
-              'Pelo WhatsApp, você informa a cidade, a marca do inversor e o problema. Se der para resolver sem visita, avisamos.',
+              'Pelo WhatsApp, você informa a cidade, a marca do inversor e o problema. Se der para resolver por ligação, sem visita, avisamos.',
           },
           {
             titulo: 'Orçamento',
