@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build:publicar"
+  publish = "dist/monitora-solar/browser"
+
+[build.environment]
+  NODE_VERSION = "22.22.3"
