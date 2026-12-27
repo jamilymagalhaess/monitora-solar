@@ -48,9 +48,9 @@ destaque: {
 },
 ```
 
-`destaque` é a foto do topo da página inicial, recortada sem esticar em 4:3 no desktop e 16:9 no celular.
+`destaque` é a foto de fundo do topo da página inicial. Prefira uma imagem com o assunto à direita, porque o texto fica à esquerda.
 
-Sem foto, o topo mostra uma ilustração e as páginas internas ficam apenas com texto.
+Sem foto, o topo fica em azul-marinho e as páginas internas ficam apenas com texto.
 
 ## Estrutura
 
@@ -62,7 +62,7 @@ src/app/config/       dados do negócio
 src/app/dados/        textos e FAQ, tipados
 src/app/nucleo/       tipos, WhatsApp e SEO
 src/app/componentes/  cabeçalho, hero, cards, FAQ, CTAs, rodapé
-src/app/paginas/      início, serviço (modelo único), marcas e 404
+src/app/paginas/      início, lista de serviços, serviço (modelo único), marcas e 404
 ```
 
 ## Publicação
