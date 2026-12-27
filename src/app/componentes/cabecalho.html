@@ -52,6 +52,15 @@
                 >
               </li>
             }
+            <li>
+              <a
+                routerLink="/servicos"
+                routerLinkActive="ativo"
+                ariaCurrentWhenActive="page"
+                (click)="fechar()"
+                >Todos os serviços</a
+              >
+            </li>
           </ul>
         </li>
         <li>
@@ -73,10 +82,16 @@
             >Dúvidas</a
           >
         </li>
+        <li>
+          <a [routerLink]="caminho()" fragment="contato" (click)="fechar()">Contato</a>
+        </li>
         <li class="agendar">
-          <a class="botao botao-marinho" routerLink="/visita-tecnica" (click)="fechar()"
+          <a class="botao botao-amarelo" routerLink="/visita-tecnica" (click)="fechar()"
             >Agendar visita</a
           >
+        </li>
+        <li class="contato-rapido">
+          <app-botao-whatsapp class="so-icone" texto="Falar no WhatsApp" />
         </li>
       </ul>
     </nav>

@@ -4,6 +4,7 @@ import {
   DOCUMENT,
   DestroyRef,
   ElementRef,
+  afterNextRender,
   computed,
   inject,
   signal,
@@ -14,16 +15,19 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs';
 import { SERVICOS } from '../dados/inicio';
 import { observarPagina } from '../nucleo/observar';
+import { BotaoWhatsapp } from './botao-whatsapp';
 import { Icone } from './icone';
 import { Logo } from './logo';
 
 @Component({
   selector: 'app-cabecalho',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive, Icone, Logo],
+  imports: [RouterLink, RouterLinkActive, BotaoWhatsapp, Icone, Logo],
   templateUrl: './cabecalho.html',
   styleUrl: './cabecalho.scss',
   host: {
+    '[class.transparente]': 'transparente()',
+    '(window:scroll)': 'aoRolar()',
     '(document:click)': 'aoClicarFora($event)',
     '(keydown.escape)': 'aoPressionarEsc()',
     '(focusout)': 'aoPerderFoco($event)',
@@ -39,12 +43,18 @@ export class Cabecalho {
   protected readonly menuAberto = signal(false);
   protected readonly servicosAberto = signal(false);
 
-  private readonly caminho = signal('');
+  protected readonly caminho = signal('/');
+  private readonly rolou = signal(false);
+  /** No topo da página inicial, o cabeçalho fica transparente sobre a foto. */
+  protected readonly transparente = computed(
+    () => this.caminho() === '/' && !this.rolou() && !this.menuAberto(),
+  );
   /** Seção da página inicial que está no meio da tela, se for uma das que constam no menu. */
   private readonly secaoVisivel = signal<string | null>(null);
   /** Item destacado no menu. Marcas usa routerLinkActive. */
   protected readonly secao = computed(() => {
     if (this.caminho() === '/') return this.secaoVisivel() ?? 'inicio';
+    if (this.caminho() === '/servicos') return 'servicos';
     return SERVICOS.some((servico) => `/${servico.slug}` === this.caminho()) ? 'servicos' : null;
   });
 
@@ -59,6 +69,8 @@ export class Cabecalho {
         this.caminho.set(evento.urlAfterRedirects.split(/[?#]/)[0]);
         this.secaoVisivel.set(null);
       });
+
+    afterNextRender(() => this.aoRolar());
 
     const documento = inject(DOCUMENT);
     observarPagina(() => {
@@ -77,6 +89,10 @@ export class Cabecalho {
       secoes.forEach((secao) => observador.observe(secao));
       return observador;
     });
+  }
+
+  protected aoRolar(): void {
+    this.rolou.set(scrollY > 8);
   }
 
   protected fechar(): void {

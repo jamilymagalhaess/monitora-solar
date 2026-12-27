@@ -258,6 +258,21 @@ main:focus {
   }
 }
 
+.botao-amarelo {
+  background: var(--amarelo);
+  color: var(--marinho);
+
+  &:active {
+    background: #d99a12;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:active) {
+      background: #ffc94d;
+    }
+  }
+}
+
 .botao-contorno {
   border-color: rgb(255 255 255 / 0.6);
   color: var(--branco);
@@ -339,6 +354,25 @@ app-card-servico:has(:focus-visible) .seta {
   }
 }
 
+/* Botão só com o ícone, mantendo o nome acessível. */
+.so-icone {
+  flex: none;
+  width: 3rem;
+
+  .botao {
+    padding: 0;
+    font-size: 1.25rem;
+  }
+
+  .rotulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 /* Botão flutuante: em telas largas mostra só o ícone, mantendo o nome acessível. */
 @media (min-width: 1360px) {
   app-whatsapp-flutuante {
@@ -346,6 +380,7 @@ app-card-servico:has(:focus-visible) .seta {
       min-width: 3.5rem;
       min-height: 3.5rem;
       padding: 0;
+      border-radius: 50%;
       font-size: 1.5rem;
     }
 
