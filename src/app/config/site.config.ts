@@ -72,7 +72,7 @@ export const SITE: ConfiguracaoSite = {
     'Suporte independente a sistemas de energia solar fotovoltaica já instalados: monitoramento, reconexão de inversores, visitas técnicas e apoio em garantia.',
 
   /** PREENCHER: domínio final, com https:// e sem barra no fim. Ex.: "https://www.meudominio.com.br" */
-  dominio: 'PREENCHER_DOMINIO',
+  dominio: 'https://monitora-solar.mato-grosso.workers.dev',
 
   /** Número internacional, só dígitos: 55 + DDD + número. */
   whatsapp: '5565993304610',
