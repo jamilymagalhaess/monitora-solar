@@ -1,0 +1,91 @@
+<app-hero />
+
+<section id="servicos" class="secao secao-gelo" aria-labelledby="titulo-servicos">
+  <div class="container">
+    <h2 id="titulo-servicos">Serviços</h2>
+    <p class="apoio">Para quem já tem energia solar e precisa de suporte depois da instalação.</p>
+    <ul class="cards">
+      @for (servico of servicos; track servico.slug) {
+        <li><app-card-servico [servico]="servico" /></li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-situacoes">
+  <div class="container dividido">
+    <div>
+      <h2 id="titulo-situacoes">Quando acionar a Monitora Solar?</h2>
+      <p class="apoio">Escolha a situação mais parecida com a sua e veja como cuidamos dela.</p>
+    </div>
+    <ul class="situacoes">
+      @for (situacao of situacoes; track situacao.titulo) {
+        <li>
+          <a [routerLink]="['/', situacao.slug]">
+            <span>
+              <strong>{{ situacao.titulo }}</strong>
+              <span class="detalhe">{{ situacao.texto }}</span>
+            </span>
+            <app-icone class="seta" nome="arrow-right" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="secao secao-gelo" aria-labelledby="titulo-etapas">
+  <div class="container">
+    <h2 id="titulo-etapas">Como funciona</h2>
+    <ol class="etapas">
+      @for (etapa of etapas; track etapa.titulo; let i = $index) {
+        <li>
+          <span class="numero" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ etapa.titulo }}</h3>
+          <p>{{ etapa.texto }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="secao" aria-label="Marcas e área de atendimento">
+  <div class="container pares">
+    <div>
+      <h2>Marcas atendidas</h2>
+      @if (marcas.length) {
+        <ul class="marcas">
+          @for (marca of marcas; track marca.nome) {
+            <li>
+              <a [routerLink]="['/', marca.caminho]">{{ marca.nome }}</a>
+            </li>
+          }
+        </ul>
+        <p>Tem outra marca? <a routerLink="/marcas">Consulte o atendimento</a>.</p>
+      } @else {
+        <p>Consulte o suporte para a marca e o modelo do seu inversor.</p>
+        <app-botao-whatsapp texto="Consultar minha marca" [mensagem]="mensagemMarcas" />
+      }
+    </div>
+    <div>
+      <h2>Área de atendimento</h2>
+      <p class="local"><app-icone nome="map-pin" /> {{ cidades }}</p>
+      <p>
+        As visitas técnicas são feitas nessas cidades. Está em outra localidade? Consulte a
+        possibilidade de atendimento pelo WhatsApp.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" class="secao secao-gelo" aria-labelledby="titulo-duvidas">
+  <div class="container dividido">
+    <div>
+      <h2 id="titulo-duvidas">Perguntas frequentes</h2>
+      <p class="apoio">Não achou sua dúvida? Mande pelo WhatsApp.</p>
+    </div>
+    <app-faq [perguntas]="faq" />
+  </div>
+</section>
+
+<app-cta-final />

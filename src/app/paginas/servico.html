@@ -1,0 +1,95 @@
+@let dados = pagina();
+
+<div class="topo">
+  <div class="container">
+    <app-trilha [atual]="dados.seo.trilha ?? dados.h1" />
+    <h1>{{ dados.h1 }}</h1>
+    @for (paragrafo of dados.introducao; track paragrafo) {
+      <p>{{ paragrafo }}</p>
+    }
+    <app-botao-whatsapp [texto]="dados.cta" />
+  </div>
+</div>
+
+<div class="container corpo">
+  <div class="blocos">
+    @if (foto(); as imagem) {
+      <img
+        [src]="imagem.src"
+        [alt]="imagem.alt"
+        [width]="imagem.largura"
+        [height]="imagem.altura"
+        loading="lazy"
+      />
+    }
+    @for (bloco of dados.blocos; track bloco.titulo) {
+      <section>
+        <h2>{{ bloco.titulo }}</h2>
+        @for (paragrafo of bloco.paragrafos; track paragrafo) {
+          <p>{{ paragrafo }}</p>
+        }
+        @switch (bloco.formato) {
+          @case ('lista') {
+            <ul class="lista">
+              @for (item of bloco.itens; track item.texto) {
+                <li>
+                  <div>
+                    @if (item.titulo) {
+                      <h3>{{ item.titulo }}</h3>
+                    }
+                    <p>{{ item.texto }}</p>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+          @case ('passos') {
+            <ol class="passos">
+              @for (item of bloco.itens; track item.texto) {
+                <li>
+                  <h3>{{ item.titulo }}</h3>
+                  <p>{{ item.texto }}</p>
+                </li>
+              }
+            </ol>
+          }
+          @case ('colunas') {
+            <div class="colunas">
+              @for (item of bloco.itens; track item.texto) {
+                <div>
+                  <h3>{{ item.titulo }}</h3>
+                  <p>{{ item.texto }}</p>
+                </div>
+              }
+            </div>
+          }
+        }
+        @if (bloco.aviso) {
+          <p class="nota"><app-icone nome="info" /> {{ bloco.aviso }}</p>
+        }
+      </section>
+    }
+
+    <section>
+      <h2>Dúvidas comuns</h2>
+      <app-faq [perguntas]="dados.faq" />
+    </section>
+  </div>
+
+  <aside aria-label="Contato">
+    <app-montar-mensagem [modelo]="dados.seo.mensagem" [cta]="dados.cta" />
+  </aside>
+</div>
+
+<section class="secao secao-gelo" aria-labelledby="titulo-relacionados">
+  <div class="container">
+    <h2 id="titulo-relacionados">Serviços relacionados</h2>
+    <ul class="cards">
+      @for (servico of relacionados(); track servico.slug) {
+        <li><app-card-servico [servico]="servico" /></li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-final [botao]="dados.cta" />
