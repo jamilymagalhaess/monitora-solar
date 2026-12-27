@@ -35,7 +35,8 @@ for (const item of readdirSync(pasta, { withFileTypes: true })) {
 
 const paginas = new Map(
   readdirSync(pasta)
-    .filter((arquivo) => arquivo.endsWith('.html'))
+    // O arquivo de verificação do Google Search Console não é uma página do site.
+    .filter((arquivo) => arquivo.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(arquivo))
     .map((arquivo) => [
       arquivo === 'index.html' ? '/' : `/${arquivo.slice(0, -5)}`,
       readFileSync(join(pasta, arquivo), 'utf8'),
